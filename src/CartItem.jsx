@@ -16,6 +16,14 @@ const CartItem = ({ onContinueShopping }) => {
     return totalAmount;
   };
 
+  const totalPlants = () => {
+    let plants = 0;
+    cart.forEach(element => {
+      plants += element.quantity;
+    });
+    return plants;
+  }
+
   const handleContinueShopping = (e) => {
    onContinueShopping(e);
   };
@@ -67,7 +75,9 @@ const CartItem = ({ onContinueShopping }) => {
           </div>
         ))}
       </div>
-      <div style={{ marginTop: '20px', color: 'black' }} className='total_cart_amount'></div>
+      <div style={{ marginTop: '20px', color: 'black' }} className='total_cart_amount'>
+        Total number of plants: {totalPlants()}
+      </div>
       <div className="continue_shopping_btn">
         <button className="get-started-button" onClick={(e) => handleContinueShopping(e)}>Continue Shopping</button>
         <br />

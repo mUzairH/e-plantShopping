@@ -14,6 +14,7 @@ function ProductList({ onHomeClick }) {
   const cartItems = useSelector(state => state.cart.items);
 
 
+
   const plantsArray = [
     {
       category: "Air Purifying Plants",
@@ -306,6 +307,14 @@ function ProductList({ onHomeClick }) {
     }));
     };
 
+    const totalPlants = () => {
+        let plants = 0;
+        cartItems.forEach(element => {
+        plants += element.quantity;
+        });
+        return plants;
+    }
+
   return (
     <div>
       <div className="navbar" style={styleObj}>
@@ -334,6 +343,7 @@ function ProductList({ onHomeClick }) {
             {" "}
             <a href="#" onClick={(e) => handleCartClick(e)} style={styleA}>
               <h1 className="cart">
+                
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 256 256"
@@ -341,7 +351,9 @@ function ProductList({ onHomeClick }) {
                   height="68"
                   width="68"
                 >
-                  <rect width="156" height="156" fill="none"></rect>
+                  <rect width="156" height="156" fill="none">
+                    
+                  </rect>
                   <circle cx="80" cy="216" r="12"></circle>
                   <circle cx="184" cy="216" r="12"></circle>
                   <path
@@ -354,6 +366,7 @@ function ProductList({ onHomeClick }) {
                     id="mainIconPathAttribute"
                   ></path>
                 </svg>
+                {totalPlants()}
               </h1>
             </a>
           </div>
